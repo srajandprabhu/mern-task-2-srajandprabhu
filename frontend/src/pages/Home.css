@@ -1,0 +1,41 @@
+/* Home.css */
+
+.home-container {
+  text-align: center;
+  margin-top: 150px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.home-container h1 {
+  font-size: 2.5rem;
+  color: #333;
+}
+
+.home-container p {
+  font-size: 1.2rem;
+  color: #555;
+  margin-top: 10px;
+}
+
+.logout-button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  font-size: 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.logout-button:hover {
+  background-color: #0056b3;
+}
+
+.loading-text {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #666;
+  margin-top: 150px;
+}

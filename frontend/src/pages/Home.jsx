@@ -1,21 +1,20 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "./Home.css"; // ✅ Import CSS file
 
 export default function Home() {
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(true); 
+  const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
 
-    // No token → redirect to login
     if (!token) {
       navigate("/");
       return;
     }
 
-    // Validate token with backend
     fetch("http://localhost:3000/auth", {
       method: "GET",
       headers: {
@@ -24,7 +23,6 @@ export default function Home() {
     })
       .then(async (res) => {
         if (!res.ok) {
-          // Invalid/expired token
           navigate("/");
           return;
         }
@@ -43,22 +41,13 @@ export default function Home() {
     navigate("/");
   };
 
-  if (loading) return <h2 style={{ textAlign: "center" }}>Checking authentication...</h2>;
+  if (loading) return <h2 className="loading-text">Checking authentication...</h2>;
 
   return (
-    <div style={{ textAlign: "center", marginTop: "150px" }}>
+    <div className="home-container">
       <h1>Home Page</h1>
       <p>Welcome {user?.username}</p>
-
-      <button
-        onClick={handleLogout}
-        style={{
-          marginTop: "20px",
-          padding: "10px 20px",
-          fontSize: "16px",
-          cursor: "pointer",
-        }}
-      >
+      <button className="logout-button" onClick={handleLogout}>
         Logout
       </button>
     </div>
